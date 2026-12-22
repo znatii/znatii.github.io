@@ -1,6 +1,15 @@
 ---
+import { getLibros } from '~/lib/epub'
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const formatoTamano = new Intl.NumberFormat('es', { maximumFractionDigits: 1 })
+const tamano = (bytes: number) =>
+  bytes < 1024 * 1024 ? `${formatoTamano.format(bytes / 1024)} KB` : `${formatoTamano.format(bytes / 1024 / 1024)} MB`
+
+const libros = getLibros()
 ---
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
@@ -10,8 +19,11 @@
     <meta name="robots" content="noindex, nofollow" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
-    <style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Schibsted+Grotesk:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
       :root {
         color-scheme: light dark;
 
@@ -187,6 +199,14 @@
 
       .portada-autor { font-size: 0.875rem; font-weight: 600; }
 
+      img.portada {
+        display: block;
+        block-size: auto;
+        padding: 0;
+        object-fit: cover;
+        background: var(--pared);
+      }
+
       .libro h3 {
         margin: 0;
         font-family: var(--serif);
@@ -197,8 +217,9 @@
         text-wrap: balance;
       }
 
-      .libro p {
+      .detalles {
         margin: 0;
+        display: grid;
         max-inline-size: 60ch;
         color: var(--tinta-suave);
         text-wrap: pretty;
@@ -234,7 +255,7 @@
       @container (inline-size > 30rem) {
         .libro {
           grid-template-columns: 12rem 1fr;
-          grid-template-rows: auto 1fr;
+          grid-template-rows: auto auto 1fr;
           column-gap: 1.75rem;
         }
         .libro > .portada { grid-row: 1 / -1; }
@@ -294,31 +315,51 @@
     <main class="mesa">
       <div class="contenedor">
         <h2 class="visualmente-oculto">Libros disponibles</h2>
-        {% assign libros = site.static_files | where: "extname", ".epub" | sort: "path" %}
-        {% assign encontrados = 0 %}
-        <ul class="catalogo">
-          {% for libro in libros %}
-            {% if libro.path contains "/libros/" %}
-              {% assign encontrados = encontrados | plus: 1 %}
-              {% assign titulo = libro.basename | replace: "-", " " | replace: "_", " " %}
-              <li>
-                <article class="libro">
-                  <div class="media portada" aria-hidden="true">
-                    <span class="portada-inicial">{{ titulo | slice: 0 | upcase }}</span>
-                    <span class="portada-autor">Znati</span>
-                  </div>
-                  <h3>{{ titulo }}</h3>
-                  <footer>
-                    <a class="descargar" href="{{ libro.path | relative_url }}" download type="application/epub+zip">Descargar EPUB<span class="visualmente-oculto"> de {{ titulo }}</span></a>
-                  </footer>
-                </article>
-              </li>
-            {% endif %}
-          {% endfor %}
-        </ul>
-        {% if encontrados == 0 %}
-          <p class="vacio">Aún no hay libros en la mesa. Cuando suba uno, aparecerá aquí con su botón de descarga.</p>
-        {% endif %}
+        {
+          libros.length > 0 ? (
+            <ul class="catalogo">
+              {libros.map((libro, i) => (
+                <li>
+                  <article class="libro">
+                    {libro.cover ? (
+                      <img
+                        class="portada"
+                        src={`${base}libros/portadas/${libro.slug}.webp`}
+                        alt=""
+                        width="480"
+                        height="720"
+                        loading={i < 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    ) : (
+                      <div class="media portada" aria-hidden="true">
+                        <span class="portada-inicial">{libro.title.charAt(0).toUpperCase()}</span>
+                        <span class="portada-autor">{libro.author ?? 'Znati'}</span>
+                      </div>
+                    )}
+                    <h3>{libro.title}</h3>
+                    <p class="detalles">
+                      {libro.author && <span>{libro.author}</span>}
+                      <span>EPUB, {tamano(libro.size)}</span>
+                    </p>
+                    <footer>
+                      <a
+                        class="descargar"
+                        href={`${base}libros/${encodeURIComponent(libro.file)}`}
+                        download={libro.file}
+                        type="application/epub+zip"
+                      >
+                        Descargar EPUB<span class="visualmente-oculto"> de {libro.title}</span>
+                      </a>
+                    </footer>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="vacio">Aún no hay libros en la mesa. Cuando suba uno, aparecerá aquí con su botón de descarga.</p>
+          )
+        }
       </div>
     </main>
 
