@@ -5,62 +5,327 @@
   <head>
     <meta charset="utf-8" />
     <title>Libros - Znati</title>
-    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
     <style>
+      :root {
+        color-scheme: light dark;
+
+        /* De día: paredes blancas, abedul y rótulo esmaltado */
+        --pared: #F5F6F4;
+        --madera: #D9B98C;
+        --madera-canto: #B8935F;
+        --mesa: #E7D3B3;
+        --papel: #FFFFFF;
+        --tinta: #1D2321;
+        --tinta-suave: #4A524F;
+        --cobalto: #2346A8;
+        --sobre-cobalto: #FFFFFF;
+        --sombra: 0 1px 2px rgb(29 35 33 / 0.08), 0 8px 24px -8px rgb(29 35 33 / 0.22);
+        --estanteria: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Crect width='600' height='200' fill='%23D9B98C'/%3E%3Crect x='6.0' y='6.0' width='188' height='188' fill='%23EDEEEA'/%3E%3Crect x='6.0' y='6.0' width='188' height='6' fill='%23000' opacity='.05'/%3E%3Crect x='14.0' y='57.0' width='19' height='137' fill='%23F2C14E'/%3E%3Crect x='16.0' y='67.0' width='15' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='34.0' y='61.0' width='19' height='133' fill='%23E4572E'/%3E%3Crect x='36.0' y='71.0' width='15' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='53.0' y='75.0' width='17' height='119' fill='%23FFFFFF'/%3E%3Crect x='55.0' y='85.0' width='13' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='71.0' y='46.0' width='13' height='148' fill='%238C6A9E'/%3E%3Crect x='73.0' y='56.0' width='9' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='86.0' y='51.0' width='16' height='143' fill='%23F2C14E'/%3E%3Crect x='88.0' y='61.0' width='12' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='103.0' y='82.0' width='20' height='112' fill='%23FFFFFF'/%3E%3Crect x='105.0' y='92.0' width='16' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='125.0' y='91.0' width='21' height='103' fill='%23E4572E'/%3E%3Crect x='127.0' y='101.0' width='17' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='147.0' y='54.0' width='22' height='140' fill='%232346A8'/%3E%3Crect x='149.0' y='64.0' width='18' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='170.0' y='90.0' width='22' height='104' fill='%231D2321'/%3E%3Crect x='172.0' y='100.0' width='18' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='0' y='194.0' width='200' height='2' fill='%23E8CFA8'/%3E%3Crect x='206.0' y='6.0' width='188' height='188' fill='%23EDEEEA'/%3E%3Crect x='206.0' y='6.0' width='188' height='6' fill='%23000' opacity='.05'/%3E%3Crect x='214.0' y='33.0' width='21' height='161' fill='%23E9A6A6'/%3E%3Crect x='216.0' y='43.0' width='17' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='237.0' y='45.0' width='16' height='149' fill='%238C6A9E'/%3E%3Crect x='239.0' y='55.0' width='12' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='254.0' y='85.0' width='15' height='109' fill='%232346A8'/%3E%3Crect x='256.0' y='95.0' width='11' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='270.0' y='78.0' width='17' height='116' fill='%231D2321'/%3E%3Crect x='272.0' y='88.0' width='13' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='289.0' y='51.0' width='22' height='143' fill='%231D2321'/%3E%3Crect x='291.0' y='61.0' width='18' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='329.08000000000004' y='183.0' width='53' height='11' fill='%23FFFFFF'/%3E%3Crect x='331.08000000000004' y='171.0' width='50' height='12' fill='%233B7A57'/%3E%3Crect x='327.08000000000004' y='161.0' width='54' height='10' fill='%231D2321'/%3E%3Crect x='332.08000000000004' y='149.0' width='54' height='12' fill='%23F2C14E'/%3E%3Crect x='329.08000000000004' y='136.0' width='57' height='13' fill='%23FFFFFF'/%3E%3Crect x='200' y='194.0' width='200' height='2' fill='%23E8CFA8'/%3E%3Crect x='406.0' y='6.0' width='188' height='188' fill='%23EDEEEA'/%3E%3Crect x='406.0' y='6.0' width='188' height='6' fill='%23000' opacity='.05'/%3E%3Crect x='414.0' y='85.0' width='19' height='109' fill='%233B7A57'/%3E%3Crect x='416.0' y='95.0' width='15' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='434.0' y='84.0' width='14' height='110' fill='%23E4572E'/%3E%3Crect x='436.0' y='94.0' width='10' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='450.0' y='61.0' width='20' height='133' fill='%23E4572E'/%3E%3Crect x='452.0' y='71.0' width='16' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='471.0' y='87.0' width='22' height='107' fill='%23E9A6A6'/%3E%3Crect x='473.0' y='97.0' width='18' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='494.0' y='73.0' width='10' height='121' fill='%23E9A6A6'/%3E%3Crect x='496.0' y='83.0' width='6' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='506.0' y='89.0' width='11' height='105' fill='%232346A8'/%3E%3Crect x='508.0' y='99.0' width='7' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='531.08' y='182.0' width='49' height='12' fill='%231D2321'/%3E%3Crect x='527.08' y='170.0' width='47' height='12' fill='%231D2321'/%3E%3Crect x='527.08' y='162.0' width='45' height='8' fill='%23FFFFFF'/%3E%3Crect x='530.08' y='154.0' width='47' height='8' fill='%231D2321'/%3E%3Crect x='528.08' y='142.0' width='48' height='12' fill='%232346A8'/%3E%3Crect x='400' y='194.0' width='200' height='2' fill='%23E8CFA8'/%3E%3C/svg%3E");
+
+        --portada-1: #2346A8; --texto-1: #FFFFFF;
+        --portada-2: #3B7A57; --texto-2: #FFFFFF;
+        --portada-3: #F2C14E; --texto-3: #1D2321;
+        --portada-4: #E4572E; --texto-4: #1D2321;
+
+        --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+        --serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+        /* De noche: la tienda con las luces bajas */
+        @media (prefers-color-scheme: dark) {
+          --pared: #1B1F1E;
+          --madera: #6B5238;
+          --madera-canto: #4E3B28;
+          --mesa: #2A2621;
+          --papel: #242927;
+          --tinta: #ECEDEA;
+          --tinta-suave: #B5BBB8;
+          --cobalto: #9DB4FF;
+          --sobre-cobalto: #10172E;
+          --sombra: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -8px rgb(0 0 0 / 0.6);
+          --estanteria: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Crect width='600' height='200' fill='%236B5238'/%3E%3Crect x='6.0' y='6.0' width='188' height='188' fill='%23202523'/%3E%3Crect x='6.0' y='6.0' width='188' height='6' fill='%23000' opacity='.25'/%3E%3Crect x='14.0' y='57.0' width='19' height='137' fill='%238E7330'/%3E%3Crect x='16.0' y='67.0' width='15' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='34.0' y='61.0' width='19' height='133' fill='%238A3A24'/%3E%3Crect x='36.0' y='71.0' width='15' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='53.0' y='75.0' width='17' height='119' fill='%235C625F'/%3E%3Crect x='55.0' y='85.0' width='13' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='71.0' y='46.0' width='13' height='148' fill='%2354406A'/%3E%3Crect x='73.0' y='56.0' width='9' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='86.0' y='51.0' width='16' height='143' fill='%238E7330'/%3E%3Crect x='88.0' y='61.0' width='12' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='103.0' y='82.0' width='20' height='112' fill='%235C625F'/%3E%3Crect x='105.0' y='92.0' width='16' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='125.0' y='91.0' width='21' height='103' fill='%238A3A24'/%3E%3Crect x='127.0' y='101.0' width='17' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='147.0' y='54.0' width='22' height='140' fill='%232B3F73'/%3E%3Crect x='149.0' y='64.0' width='18' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='170.0' y='90.0' width='22' height='104' fill='%233A403E'/%3E%3Crect x='172.0' y='100.0' width='18' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='0' y='194.0' width='200' height='2' fill='%237E6345'/%3E%3Crect x='206.0' y='6.0' width='188' height='188' fill='%23202523'/%3E%3Crect x='206.0' y='6.0' width='188' height='6' fill='%23000' opacity='.25'/%3E%3Crect x='214.0' y='33.0' width='21' height='161' fill='%236E4A4A'/%3E%3Crect x='216.0' y='43.0' width='17' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='237.0' y='45.0' width='16' height='149' fill='%2354406A'/%3E%3Crect x='239.0' y='55.0' width='12' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='254.0' y='85.0' width='15' height='109' fill='%232B3F73'/%3E%3Crect x='256.0' y='95.0' width='11' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='270.0' y='78.0' width='17' height='116' fill='%233A403E'/%3E%3Crect x='272.0' y='88.0' width='13' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='289.0' y='51.0' width='22' height='143' fill='%233A403E'/%3E%3Crect x='291.0' y='61.0' width='18' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='329.08000000000004' y='183.0' width='53' height='11' fill='%235C625F'/%3E%3Crect x='331.08000000000004' y='171.0' width='50' height='12' fill='%232E5440'/%3E%3Crect x='327.08000000000004' y='161.0' width='54' height='10' fill='%233A403E'/%3E%3Crect x='332.08000000000004' y='149.0' width='54' height='12' fill='%238E7330'/%3E%3Crect x='329.08000000000004' y='136.0' width='57' height='13' fill='%235C625F'/%3E%3Crect x='200' y='194.0' width='200' height='2' fill='%237E6345'/%3E%3Crect x='406.0' y='6.0' width='188' height='188' fill='%23202523'/%3E%3Crect x='406.0' y='6.0' width='188' height='6' fill='%23000' opacity='.25'/%3E%3Crect x='414.0' y='85.0' width='19' height='109' fill='%232E5440'/%3E%3Crect x='416.0' y='95.0' width='15' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='434.0' y='84.0' width='14' height='110' fill='%238A3A24'/%3E%3Crect x='436.0' y='94.0' width='10' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='450.0' y='61.0' width='20' height='133' fill='%238A3A24'/%3E%3Crect x='452.0' y='71.0' width='16' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='471.0' y='87.0' width='22' height='107' fill='%236E4A4A'/%3E%3Crect x='473.0' y='97.0' width='18' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='494.0' y='73.0' width='10' height='121' fill='%236E4A4A'/%3E%3Crect x='496.0' y='83.0' width='6' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='506.0' y='89.0' width='11' height='105' fill='%232B3F73'/%3E%3Crect x='508.0' y='99.0' width='7' height='2' fill='%23fff' opacity='.35'/%3E%3Crect x='531.08' y='182.0' width='49' height='12' fill='%233A403E'/%3E%3Crect x='527.08' y='170.0' width='47' height='12' fill='%233A403E'/%3E%3Crect x='527.08' y='162.0' width='45' height='8' fill='%235C625F'/%3E%3Crect x='530.08' y='154.0' width='47' height='8' fill='%233A403E'/%3E%3Crect x='528.08' y='142.0' width='48' height='12' fill='%232B3F73'/%3E%3Crect x='400' y='194.0' width='200' height='2' fill='%237E6345'/%3E%3C/svg%3E");
+
+          --portada-1: #2B3F73;
+          --portada-2: #2E5440;
+          --portada-3: #8E7330; --texto-3: #FFFFFF;
+          --portada-4: #8A3A24; --texto-4: #FFFFFF;
+        }
+
+        accent-color: var(--cobalto);
+      }
+
+      * { box-sizing: border-box; }
+
       body {
         margin: 0;
-        padding: 24px 16px;
-        background: #fff;
-        color: #000;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 20px;
-        line-height: 1.4;
+        background: var(--mesa);
+        color: var(--tinta);
+        font-family: var(--sans);
+        font-size: 1.125rem;
+        font-size-adjust: from-font;
+        line-height: 1.5;
       }
-      .container { max-width: 640px; margin: 0 auto; }
-      h1 { font-size: 32px; letter-spacing: 4px; margin: 0 0 8px; }
-      p { margin: 0 0 24px; }
-      ul { list-style: none; padding: 0; margin: 0; }
-      li {
-        border: 2px solid #000;
-        padding: 16px;
-        margin-bottom: 16px;
+
+      .visualmente-oculto {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
       }
-      .titulo { display: block; font-size: 22px; font-weight: bold; margin-bottom: 12px; }
-      .boton {
-        display: block;
-        padding: 14px;
-        border: 2px solid #000;
-        background: #000;
-        color: #fff;
-        text-align: center;
+
+      .contenedor {
+        inline-size: min(100% - 2rem, 64rem);
+        margin-inline: auto;
+      }
+
+      /* La pared de estanterías y el rótulo colgado delante */
+      .pared {
+        background-color: var(--pared);
+        background-image: var(--estanteria);
+        background-size: 37.5rem 12.5rem;
+        background-position: center top;
+        padding-block: 4rem 5rem;
+        border-block-end: 0.75rem solid var(--madera-canto);
+      }
+
+      .rotulo {
+        position: relative;
+        inline-size: fit-content;
+        max-inline-size: 100%;
+        margin-block-start: 1.5rem;
+        padding: clamp(1.25rem, 0.75rem + 2vw, 2.25rem) clamp(1.5rem, 1rem + 3vw, 3rem);
+        background: var(--cobalto);
+        color: var(--sobre-cobalto);
+        border-radius: 0.75rem;
+        box-shadow: inset 0 0 0 0.375rem var(--cobalto), inset 0 0 0 0.5rem var(--sobre-cobalto), var(--sombra);
+      }
+
+      /* Las dos varillas de las que cuelga el rótulo */
+      .rotulo::before,
+      .rotulo::after {
+        content: "";
+        position: absolute;
+        inset-block-end: 100%;
+        inline-size: 0.25rem;
+        block-size: 6rem;
+        background: var(--tinta-suave);
+      }
+      .rotulo::before { inset-inline-start: 15%; }
+      .rotulo::after { inset-inline-end: 15%; }
+
+      .rotulo h1 {
+        margin: 0;
+        font-weight: 800;
+        font-size: clamp(3.5rem, 2rem + 6vw, 7rem);
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+      }
+
+      .rotulo p {
+        margin: 0.75rem 0 0;
+        max-inline-size: 30ch;
+        font-size: 1.125rem;
+        text-wrap: pretty;
+      }
+
+      /* La mesa donde se exponen los libros */
+      .mesa {
+        padding-block: 3.5rem 4rem;
+      }
+
+      .catalogo {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+        gap: 2rem;
+      }
+
+      .catalogo > li { container-type: inline-size; }
+
+      .libro {
+        display: grid;
+        gap: 1rem;
+        padding: 1.25rem;
+        background: var(--papel);
+        border: 1px solid transparent;
+        border-radius: 0.5rem;
+        box-shadow: var(--sombra);
+      }
+
+      .portada {
+        aspect-ratio: 2 / 3;
+        inline-size: min(100%, 11rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.25rem 1rem 1rem 1.5rem;
+        background: var(--portada-1);
+        color: var(--texto-1);
+        border-radius: 0.125rem 0.375rem 0.375rem 0.125rem;
+        box-shadow: inset 0.5rem 0 0 rgb(0 0 0 / 0.15), 0 6px 14px -6px rgb(0 0 0 / 0.45);
+      }
+
+      .catalogo > li:nth-child(4n+2) .portada { background: var(--portada-2); color: var(--texto-2); }
+      .catalogo > li:nth-child(4n+3) .portada { background: var(--portada-3); color: var(--texto-3); }
+      .catalogo > li:nth-child(4n+4) .portada { background: var(--portada-4); color: var(--texto-4); }
+
+      .portada-inicial {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(4rem, 2.5rem + 4vw, 6.25rem);
+        line-height: 1;
+      }
+
+      .portada-autor { font-size: 0.875rem; font-weight: 600; }
+
+      .libro h3 {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: 1.75rem;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+
+      .libro p {
+        margin: 0;
+        max-inline-size: 60ch;
+        color: var(--tinta-suave);
+        text-wrap: pretty;
+      }
+
+      .libro footer { align-self: end; }
+
+      .descargar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: 3rem;
+        padding: 0.75rem 1.5rem;
+        background: var(--cobalto);
+        color: var(--sobre-cobalto);
+        border: 2px solid var(--cobalto);
+        border-radius: 999px;
+        font-weight: 600;
         text-decoration: none;
-        font-size: 20px;
-        font-weight: bold;
       }
-      .vacio { font-style: italic; }
+
+      .descargar:hover {
+        background: transparent;
+        color: var(--tinta);
+      }
+
+      .descargar:focus-visible {
+        outline: 3px solid var(--cobalto);
+        outline-offset: 3px;
+      }
+
+      /* Tarjeta ancha: portada a un lado, texto al otro */
+      @container (inline-size > 30rem) {
+        .libro {
+          grid-template-columns: 12rem 1fr;
+          grid-template-rows: auto 1fr;
+          column-gap: 1.75rem;
+        }
+        .libro > .portada { grid-row: 1 / -1; }
+      }
+
+      .vacio {
+        max-inline-size: 40ch;
+        margin: 0;
+        padding: 1.5rem;
+        background: var(--papel);
+        border-radius: 0.5rem;
+        box-shadow: var(--sombra);
+      }
+
+      .pie {
+        padding-block: 0 3rem;
+        color: var(--tinta-suave);
+        font-size: 1rem;
+      }
+
+      .pie p { margin: 0; max-inline-size: 60ch; text-wrap: pretty; }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .descargar { transition: background-color 0.2s, color 0.2s; }
+      }
+
+      /* Alto contraste de Windows: los bordes sustituyen a las sombras */
+      @media (forced-colors: active) {
+        .libro, .vacio, .rotulo { border: 1px solid CanvasText; }
+        .descargar { border-color: ButtonText; }
+        .portada { border: 1px solid CanvasText; }
+      }
+
+      /* Ebooks de tinta electrónica: sin fondos, máximo contraste */
+      @media (monochrome) {
+        :root {
+          --pared: #FFFFFF; --mesa: #FFFFFF; --papel: #FFFFFF;
+          --tinta: #000000; --tinta-suave: #000000;
+          --cobalto: #000000; --sobre-cobalto: #FFFFFF;
+        }
+        .pared { background-image: none; }
+        .libro, .portada { border: 2px solid #000000; box-shadow: none; }
+        .portada, .catalogo > li .portada { background: #FFFFFF; color: #000000; }
+      }
     </style>
   </head>
   <body>
-    <div class="container">
-      <h1>LIBROS</h1>
-      <p>Descarga el libro en formato EPUB y cuéntame qué te parece.</p>
-      {% assign libros = site.static_files | where: "extname", ".epub" | sort: "path" %}
-      {% assign encontrados = 0 %}
-      <ul>
-        {% for libro in libros %}
-          {% if libro.path contains "/libros/" %}
-            {% assign encontrados = encontrados | plus: 1 %}
-            <li>
-              <span class="titulo">{{ libro.basename | replace: "-", " " | replace: "_", " " }}</span>
-              <a class="boton" href="{{ libro.path | relative_url }}" download type="application/epub+zip">Descargar EPUB</a>
-            </li>
-          {% endif %}
-        {% endfor %}
-      </ul>
-      {% if encontrados == 0 %}
-        <p class="vacio">Todavía no hay libros.</p>
-      {% endif %}
-    </div>
+    <header class="pared">
+      <div class="contenedor">
+        <div class="rotulo">
+          <h1>Libros</h1>
+          <p>Libros para Melanny. Descárgalos, léelos y cuéntame qué te parecen.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="mesa">
+      <div class="contenedor">
+        <h2 class="visualmente-oculto">Libros disponibles</h2>
+        {% assign libros = site.static_files | where: "extname", ".epub" | sort: "path" %}
+        {% assign encontrados = 0 %}
+        <ul class="catalogo">
+          {% for libro in libros %}
+            {% if libro.path contains "/libros/" %}
+              {% assign encontrados = encontrados | plus: 1 %}
+              {% assign titulo = libro.basename | replace: "-", " " | replace: "_", " " %}
+              <li>
+                <article class="libro">
+                  <div class="media portada" aria-hidden="true">
+                    <span class="portada-inicial">{{ titulo | slice: 0 | upcase }}</span>
+                    <span class="portada-autor">Znati</span>
+                  </div>
+                  <h3>{{ titulo }}</h3>
+                  <footer>
+                    <a class="descargar" href="{{ libro.path | relative_url }}" download type="application/epub+zip">Descargar EPUB<span class="visualmente-oculto"> de {{ titulo }}</span></a>
+                  </footer>
+                </article>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        {% if encontrados == 0 %}
+          <p class="vacio">Aún no hay libros en la mesa. Cuando suba uno, aparecerá aquí con su botón de descarga.</p>
+        {% endif %}
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <p>Desde un ebook: pulsa "Descargar EPUB" y abre el archivo desde la carpeta de descargas del lector.</p>
+      </div>
+    </footer>
   </body>
 </html>
