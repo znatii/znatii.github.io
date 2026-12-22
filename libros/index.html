@@ -1,0 +1,66 @@
+---
+---
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Libros - Znati</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      body {
+        margin: 0;
+        padding: 24px 16px;
+        background: #fff;
+        color: #000;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 20px;
+        line-height: 1.4;
+      }
+      .container { max-width: 640px; margin: 0 auto; }
+      h1 { font-size: 32px; letter-spacing: 4px; margin: 0 0 8px; }
+      p { margin: 0 0 24px; }
+      ul { list-style: none; padding: 0; margin: 0; }
+      li {
+        border: 2px solid #000;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .titulo { display: block; font-size: 22px; font-weight: bold; margin-bottom: 12px; }
+      .boton {
+        display: block;
+        padding: 14px;
+        border: 2px solid #000;
+        background: #000;
+        color: #fff;
+        text-align: center;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .vacio { font-style: italic; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>LIBROS</h1>
+      <p>Descarga el libro en formato EPUB y cuéntame qué te parece.</p>
+      {% assign libros = site.static_files | where: "extname", ".epub" | sort: "path" %}
+      {% assign encontrados = 0 %}
+      <ul>
+        {% for libro in libros %}
+          {% if libro.path contains "/libros/" %}
+            {% assign encontrados = encontrados | plus: 1 %}
+            <li>
+              <span class="titulo">{{ libro.basename | replace: "-", " " | replace: "_", " " }}</span>
+              <a class="boton" href="{{ libro.path | relative_url }}" download type="application/epub+zip">Descargar EPUB</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% if encontrados == 0 %}
+        <p class="vacio">Todavía no hay libros.</p>
+      {% endif %}
+    </div>
+  </body>
+</html>
