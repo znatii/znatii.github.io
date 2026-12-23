@@ -1,0 +1,31 @@
+<div data-privado hidden>
+  <section class="contenedor cuaderno" aria-labelledby="titulo-ano">
+    <div class="cabecera-seccion">
+      <h2 id="titulo-ano">Tu año de lectura</h2>
+      <label class="campo-corto">Año <select id="ano" autocomplete="off"></select></label>
+    </div>
+    <form class="fila" id="formulario-reto">
+      <label class="campo-corto" for="reto">Quiero leer</label>
+      <input type="number" id="reto" name="libros" min="1" max="365" inputmode="numeric" autocomplete="off" required />
+      <span>libros</span>
+      <button type="submit" class="boton boton-suave">Fijar reto</button>
+    </form>
+    <p id="reto-texto" role="status"></p>
+    <ol class="reto" id="reto-estante" aria-label="Libros terminados este año"></ol>
+    <dl class="cifras" id="cifras"></dl>
+  </section>
+
+  <section class="contenedor cuaderno" aria-labelledby="titulo-deseos">
+    <h2 id="titulo-deseos">Pedidos al librero</h2>
+    <p>Los libros que te gustaría encontrar aquí la próxima vez.</p>
+    <form class="pedido" id="formulario-deseo">
+      <div class="campo"><label for="deseo-titulo">Título</label><input id="deseo-titulo" name="titulo" required autocomplete="off" /></div>
+      <div class="campo"><label for="deseo-autor">Autor</label><input id="deseo-autor" name="autor" autocomplete="off" /></div>
+      <div class="campo">
+        <label for="deseo-motivo">Por qué te apetece</label><input id="deseo-motivo" name="motivo" autocomplete="off" />
+      </div>
+      <button type="submit" class="boton">Pedir libro</button>
+    </form>
+    <ul class="pedidos" id="pedidos"></ul>
+  </section>
+</div>

@@ -1,0 +1,36 @@
+---
+// Libros de atrezo para llenar los huecos. Con semilla fija, el dibujo no cambia en cada build.
+type Props = { semilla: number; cantidad: number; gato?: boolean }
+const { semilla, cantidad, gato = false } = Astro.props
+
+let estado = semilla
+const azar = () => {
+  estado = (estado * 16807) % 2147483647
+  return estado / 2147483647
+}
+
+const lomos = Array.from({ length: cantidad }, () => ({
+  ancho: 14 + Math.floor(azar() * 20),
+  alto: 58 + Math.floor(azar() * 36),
+  tono: Math.floor(azar() * 6),
+  inclinado: azar() > 0.93,
+}))
+---
+
+<div class="lomos">
+  {
+    gato && (
+      <svg class="gato" viewBox="0 0 150 84" width="150" height="84">
+        <path class="gato-cola" d="M122 74 C150 78 150 52 134 54" fill="none" stroke-width="10" stroke-linecap="round" />
+        <path class="gato-cuerpo" d="M22 80 C14 44 52 26 84 32 C118 36 136 58 130 80 Z" />
+        <path class="gato-cabeza" d="M10 58 L12 32 L24 42 Q34 38 44 42 L56 32 L58 58 Q56 78 34 78 Q12 78 10 58 Z" />
+        <path class="gato-trazo" d="M19 59 q5 4 10 0 M39 59 q5 4 10 0 M31 65 h6 l-3 3 z" />
+      </svg>
+    )
+  }
+  {
+    lomos.map(({ ancho, alto, tono, inclinado }) => (
+      <i class:list={['lomo', { inclinado }]} data-tono={tono} style={`inline-size:${ancho}px;block-size:${alto}%`} />
+    ))
+  }
+</div>

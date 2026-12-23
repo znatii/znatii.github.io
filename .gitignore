@@ -29,3 +29,7 @@ Thumbs.db
 # Misc
 img_backup/
 Litos-temp/
+
+
+# Libros y datos privados de la librería (viven en su propio repo)
+libros-datos/

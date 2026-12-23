@@ -2,7 +2,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { inflateRawSync } from 'node:zlib'
 
-export const LIBROS_DIR = path.join(process.cwd(), 'public', 'libros')
+// Copia local del repo privado de datos: los EPUB no se publican con la web
+export const LIBROS_DIR = path.join(process.cwd(), 'libros-datos', 'libros')
+
+// Caracteres por página de un libro de bolsillo, para estimar la extensión
+const CARACTERES_POR_PAGINA = 1800
 
 export type Libro = {
   slug: string
@@ -10,6 +14,10 @@ export type Libro = {
   title: string
   author?: string
   size: number
+  description?: string
+  genres: string[]
+  year?: string
+  pages: number
   cover?: { data: Buffer; mediaType: string }
 }
 
@@ -54,6 +62,21 @@ function decodeXml(text: string): string {
     .trim()
 }
 
+function plainText(html: string): string {
+  return decodeXml(html.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function slugify(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
 function attr(tag: string, name: string): string | undefined {
   return tag.match(new RegExp(`\\s${name}\\s*=\\s*["']([^"']*)["']`, 'i'))?.[1]
 }
@@ -62,17 +85,18 @@ function titleFromFile(file: string): string {
   return file.replace(/\.epub$/i, '').replace(/[-_]+/g, ' ')
 }
 
-function readMetadata(buf: Buffer): Pick<Libro, 'title' | 'author' | 'cover'> | undefined {
+type Metadata = Pick<Libro, 'title' | 'author' | 'cover' | 'description' | 'genres' | 'year' | 'pages'>
+
+function readMetadata(buf: Buffer): Metadata | undefined {
   const zip = readZip(buf)
   const container = zip.get('META-INF/container.xml')?.().toString('utf8')
   const opfPath = container && attr(container.match(/<rootfile\b[^>]*>/i)?.[0] ?? '', 'full-path')
   const opf = opfPath && zip.get(opfPath)?.().toString('utf8')
   if (!opfPath || !opf) return undefined
 
-  const dc = (name: string) => {
-    const value = opf.match(new RegExp(`<dc:${name}\\b[^>]*>([\\s\\S]*?)</dc:${name}>`, 'i'))?.[1]
-    return value ? decodeXml(value) : undefined
-  }
+  const dcAll = (name: string) =>
+    [...opf.matchAll(new RegExp(`<dc:${name}\\b[^>]*>([\\s\\S]*?)</dc:${name}>`, 'gi'))].map((m) => decodeXml(m[1])).filter(Boolean)
+  const dc = (name: string): string | undefined => dcAll(name)[0]
 
   // Portada: EPUB 3 (properties="cover-image"), EPUB 2 (<meta name="cover">) o un item llamado "cover"
   const items = opf.match(/<item\b[^>]*>/gi) ?? []
@@ -91,35 +115,61 @@ function readMetadata(buf: Buffer): Pick<Libro, 'title' | 'author' | 'cover'> | 
     if (data) cover = { data, mediaType: attr(coverItem, 'media-type')! }
   }
 
-  return { title: dc('title') ?? '', author: dc('creator'), cover }
+  let characters = 0
+  for (const [name, read] of zip) {
+    if (!/\.x?html?$/i.test(name)) continue
+    characters += plainText(
+      read()
+        .toString('utf8')
+        .replace(/<head[\s\S]*?<\/head>/i, '')
+    ).length
+  }
+
+  const description = dc('description')
+  return {
+    title: dc('title') ?? '',
+    author: dc('creator'),
+    description: description && plainText(description),
+    genres: dcAll('subject').slice(0, 5),
+    year: dc('date')?.match(/^\d{4}/)?.[0],
+    pages: Math.max(1, Math.round(characters / CARACTERES_POR_PAGINA)),
+    cover,
+  }
 }
 
 export function getLibros(): Libro[] {
   if (!fs.existsSync(LIBROS_DIR)) return []
 
+  const slugs = new Map<string, number>()
   return fs
     .readdirSync(LIBROS_DIR)
     .filter((file) => file.toLowerCase().endsWith('.epub'))
+    .sort()
     .map((file) => {
       const buf = fs.readFileSync(path.join(LIBROS_DIR, file))
-      let meta: ReturnType<typeof readMetadata>
+      let meta: Metadata | undefined
       try {
         meta = readMetadata(buf)
       } catch {
         // Si el EPUB no se puede leer, se muestra igualmente con el nombre del archivo
       }
+      const title = meta?.title || titleFromFile(file)
+
+      // Las reseñas se guardan por slug: sale del título y autor para que renombrar el archivo no las pierda
+      const slugBase = slugify(`${title} ${meta?.author ?? ''}`) || 'libro'
+      const repeated = slugs.get(slugBase) ?? 0
+      slugs.set(slugBase, repeated + 1)
+
       return {
-        slug: file
-          .replace(/\.epub$/i, '')
-          .normalize('NFD')
-          .replace(/[̀-ͯ]/g, '')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-|-$/g, ''),
+        slug: repeated ? `${slugBase}-${repeated + 1}` : slugBase,
         file,
-        title: meta?.title || titleFromFile(file),
+        title,
         author: meta?.author,
         size: buf.length,
+        description: meta?.description,
+        genres: meta?.genres ?? [],
+        year: meta?.year,
+        pages: meta?.pages ?? 300,
         cover: meta?.cover,
       }
     })

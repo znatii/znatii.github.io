@@ -1,0 +1,149 @@
+---
+const pestanas = [
+  ['lectura', 'Lectura'],
+  ['opinion', 'Reseña'],
+  ['diario', 'Citas y diario'],
+]
+const estados = [
+  ['pendiente', 'Quiero leer'],
+  ['leyendo', 'Leyendo'],
+  ['terminado', 'Terminado'],
+  ['abandonado', 'Abandonado'],
+]
+---
+
+<dialog class="hoja ficha" id="ficha" aria-labelledby="ficha-titulo" closedby="any">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar el libro">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"
+      ><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg
+    >
+  </button>
+
+  <div class="ficha-libro">
+    <div class="abierto" aria-hidden="true">
+      <div class="pagina-derecha">
+        <span id="portadilla-autor"></span>
+        <b id="portadilla-titulo"></b>
+        <span id="portadilla-ano"></span>
+      </div>
+      <div class="hoja-tapa">
+        <div class="tapa-frente" id="ficha-tapa"></div>
+        <div class="tapa-dorso"><span>Ex libris</span><b>Mel</b></div>
+      </div>
+    </div>
+    <button type="button" class="boton" id="descargar"></button>
+    <p class="error" id="error-descarga" role="alert"></p>
+  </div>
+
+  <div class="ficha-texto">
+    <h1 id="ficha-titulo" tabindex="-1"></h1>
+    <p class="ficha-datos" id="ficha-datos"></p>
+
+    <div data-privado hidden>
+      <div class="pestanas" role="tablist" aria-label="Tu ficha del libro">
+        {
+          pestanas.map(([id, texto], i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`pestana-${id}`}
+              aria-controls={`panel-${id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              {texto}
+            </button>
+          ))
+        }
+      </div>
+
+      <div role="tabpanel" id="panel-lectura" aria-labelledby="pestana-lectura">
+        <fieldset class="filtros" id="ficha-estado">
+          <legend>¿En qué estantería va?</legend>
+          {
+            estados.map(([valor, texto]) => (
+              <label>
+                <input type="radio" name="estado" value={valor} />
+                <span>{texto}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <div class="campo">
+          <label for="ficha-pagina">¿Por dónde vas?</label>
+          <input type="range" id="ficha-avance" min="0" max="100" value="0" aria-label="Avance en páginas" />
+          <div class="paginas">
+            <span>Página</span>
+            <input type="number" id="ficha-pagina" min="0" inputmode="numeric" autocomplete="off" />
+            <span>de</span>
+            <input type="number" id="ficha-paginas" min="1" inputmode="numeric" autocomplete="off" aria-label="Total de páginas" />
+            <output id="ficha-porcentaje" for="ficha-avance ficha-pagina ficha-paginas"></output>
+          </div>
+          <p class="ayuda">El total es una estimación. Cámbialo por el de tu edición.</p>
+        </div>
+        <label class="casilla"><input type="checkbox" id="ficha-favorito" /> Es uno de mis favoritos</label>
+        <p class="ayuda" id="ficha-fechas"></p>
+      </div>
+
+      <div role="tabpanel" id="panel-opinion" aria-labelledby="pestana-opinion" hidden>
+        <div class="campo">
+          <label for="ficha-nota">Tu nota</label>
+          <div class="nota-fila">
+            <input type="range" class="estrellas" id="ficha-nota" min="0" max="10" step="1" value="0" />
+            <output for="ficha-nota" id="ficha-nota-texto" aria-hidden="true"></output>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="ficha-resena">Tu reseña</label>
+          <textarea id="ficha-resena" rows="6" aria-describedby="ayuda-resena"></textarea>
+          <p class="ayuda" id="ayuda-resena">Se guarda sola.</p>
+        </div>
+        <label class="casilla"><input type="checkbox" id="ficha-spoiler" /> Contiene spoilers</label>
+        <fieldset class="filtros" id="ficha-recomienda">
+          <legend>¿Lo recomiendas?</legend>
+          {
+            [
+              ['si', 'Sí'],
+              ['depende', 'Depende'],
+              ['no', 'No'],
+            ].map(([valor, texto]) => (
+              <label>
+                <input type="radio" name="recomienda" value={valor} />
+                <span>{texto}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <div class="campo">
+          <label for="ficha-para">¿A quién se lo darías?</label>
+          <input type="text" id="ficha-para" maxlength="90" autocomplete="off" placeholder="A quien le guste el desierto y la política" />
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-diario" aria-labelledby="pestana-diario" hidden>
+        <form id="formulario-apunte">
+          <fieldset class="filtros">
+            <legend>¿Qué quieres guardar?</legend>
+            <label><input type="radio" name="tipo" value="cita" checked /><span>Una cita</span></label>
+            <label><input type="radio" name="tipo" value="apunte" /><span>Un apunte</span></label>
+          </fieldset>
+          <div class="campo">
+            <label for="apunte-texto">Texto</label>
+            <textarea id="apunte-texto" name="texto" rows="3" required></textarea>
+          </div>
+          <div class="fila">
+            <label class="campo-corto">Página <input type="number" name="pagina" min="0" inputmode="numeric" autocomplete="off" /></label>
+            <label class="casilla"><input type="checkbox" name="spoiler" /> Tiene spoilers</label>
+            <button type="submit" class="boton">Guardar</button>
+          </div>
+        </form>
+        <ul class="apuntes" id="apuntes"></ul>
+      </div>
+    </div>
+
+    <details class="sinopsis" id="ficha-sinopsis" open>
+      <summary>Sinopsis</summary>
+      <p></p>
+    </details>
+  </div>
+</dialog>

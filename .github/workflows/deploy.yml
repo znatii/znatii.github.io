@@ -21,6 +21,22 @@ jobs:
       - name: Checkout your repository using git
         uses: actions/checkout@v4
 
+      # Los libros y las reseñas viven en un repo privado (ver docs/libreria.md)
+      - name: Comprobar si la librería está configurada
+        id: libreria
+        env:
+          LIBROS_TOKEN: ${{ secrets.LIBROS_TOKEN }}
+        run: echo "lista=${LIBROS_TOKEN:+si}" >> "$GITHUB_OUTPUT"
+
+      - name: Traer los libros del repo privado
+        if: steps.libreria.outputs.lista == 'si'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.LIBROS_REPO || 'znatii/libros-datos' }}
+          token: ${{ secrets.LIBROS_TOKEN }}
+          path: libros-datos
+          persist-credentials: false
+
       - name: Install pnpm
         uses: pnpm/action-setup@v3
         with:
@@ -37,6 +53,10 @@ jobs:
 
       - name: Build with Astro
         run: pnpm build
+        env:
+          LIBROS_PASSWORD: ${{ secrets.LIBROS_PASSWORD }}
+          LIBROS_TOKEN: ${{ secrets.LIBROS_TOKEN }}
+          LIBROS_REPO: ${{ vars.LIBROS_REPO || 'znatii/libros-datos' }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

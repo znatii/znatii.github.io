@@ -1,0 +1,66 @@
+---
+type Props = { activa: boolean }
+const { activa } = Astro.props
+---
+
+<dialog class="hoja entrada" id="entrada" aria-labelledby="titulo-entrada" closedby="any">
+  <h1 id="titulo-entrada">Entrar en la librería</h1>
+  {
+    activa ? (
+      <form id="formulario-entrada" method="post">
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input
+            id="usuario"
+            name="usuario"
+            type="text"
+            autocomplete="username"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+          />
+        </div>
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <div class="con-boton">
+            <input
+              id="contrasena"
+              name="contrasena"
+              type="password"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              aria-describedby="error-entrada"
+              required
+            />
+            <button type="button" class="boton boton-suave" id="ver-contrasena" aria-label="Mostrar contraseña">
+              Ver
+            </button>
+          </div>
+        </div>
+        <label class="casilla">
+          <input type="checkbox" name="recordar" checked /> Recordarme en este dispositivo
+        </label>
+        <p class="error" id="error-entrada" role="alert" />
+        <div class="acciones">
+          <button type="button" class="boton boton-suave" data-cerrar>
+            Cancelar
+          </button>
+          <button type="submit" class="boton">
+            Entrar
+          </button>
+        </div>
+      </form>
+    ) : (
+      <>
+        <p>La entrada todavía no está configurada. Faltan los secrets del repositorio.</p>
+        <div class="acciones">
+          <button type="button" class="boton" data-cerrar>
+            Cerrar
+          </button>
+        </div>
+      </>
+    )
+  }
+</dialog>
