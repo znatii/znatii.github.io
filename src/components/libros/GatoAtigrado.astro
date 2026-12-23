@@ -1,36 +1,46 @@
 ---
-// Sentado en la balda de la entrada (y=150), con la cola colgando por delante de los libros
+// Alyx, en la balda de la entrada (y=150) con la cola colgando por delante de los libros. Dormida, se tumba.
 ---
 
-<svg class="atigrado" viewBox="0 0 124 200" width="124" height="200">
+<svg class="atigrado" id="alyx" aria-hidden="true" viewBox="0 0 124 200" width="124" height="200">
   <g class="atigrado-cola">
     <path class="at-pelo-linea" d="M98 143 C116 150 112 168 106 178 C102 186 106 192 113 190"></path>
     <path class="at-raya-cola" d="M107 151 L113 148 M107 161 L116 162 M104 172 L113 176 M101 184 L109 186"></path>
+  </g><g class="at-sentada">
+    <path class="at-pelo" d="M36 76 C30 100 34 126 38 150 H104 C116 132 112 100 92 82 C82 72 70 68 58 66 Z"></path>
+    <path class="at-oscuro" d="M78 74 C94 82 106 98 109 116 C99 106 88 94 76 88 Z"></path>
+    <path class="at-oscuro" d="M80 98 C92 102 100 112 103 124 C93 118 84 112 78 108 Z"></path>
+    <path class="at-raya" d="M74 146 C70 126 84 116 99 124 M82 146 C80 134 88 130 97 135"></path>
+    <path class="at-claro" d="M42 90 C44 108 48 118 54 124 C62 114 66 102 66 90 Z"></path>
+    <path
+      class="at-pelo"
+      d="M38 104 C36 124 37 138 34 145 Q33 150 39 150 H51 Q54 150 53 145 L54 112 Z M56 112 C57 126 56 138 54 145 Q53 150 59 150 H71 Q75 150 72 145 C70 130 73 116 70 104 Z"
+    ></path>
+    <path class="at-raya" d="M38 116 Q45 120 53 117 M38 127 Q45 131 53 128 M57 119 Q64 122 71 117 M57 130 Q64 133 71 128"></path>
+    <path class="at-dedos" d="M40 146 v4 M45 146 v4 M61 146 v4 M66 146 v4"></path>
+    <path class="at-raya" d="M35 84 Q54 98 76 82 M35 93 Q52 104 74 93"></path>
   </g>
-  <path class="at-pelo" d="M36 76 C30 100 34 126 38 150 H104 C116 132 112 100 92 82 C82 72 70 68 58 66 Z"></path>
-  <path class="at-oscuro" d="M78 74 C94 82 106 98 109 116 C99 106 88 94 76 88 Z"></path>
-  <path class="at-oscuro" d="M80 98 C92 102 100 112 103 124 C93 118 84 112 78 108 Z"></path>
-  <path class="at-raya" d="M74 146 C70 126 84 116 99 124 M82 146 C80 134 88 130 97 135"></path>
-  <path class="at-claro" d="M42 90 C44 108 48 118 54 124 C62 114 66 102 66 90 Z"></path>
-  <path
-    class="at-pelo"
-    d="M38 104 C36 124 37 138 34 145 Q33 150 39 150 H51 Q54 150 53 145 L54 112 Z M56 112 C57 126 56 138 54 145 Q53 150 59 150 H71 Q75 150 72 145 C70 130 73 116 70 104 Z"
-  ></path>
-  <path class="at-raya" d="M38 116 Q45 120 53 117 M38 127 Q45 131 53 128 M57 119 Q64 122 71 117 M57 130 Q64 133 71 128"></path>
-  <path class="at-dedos" d="M40 146 v4 M45 146 v4 M61 146 v4 M66 146 v4"></path>
-  <path class="at-raya" d="M35 84 Q54 98 76 82 M35 93 Q52 104 74 93"></path>
-  <path class="at-pelo" d="M25 38 L15 7 Q16 1 22 4 L42 21 Q52 18 62 21 L82 4 Q88 1 89 7 L79 38 C82 58 68 76 52 76 C36 76 22 58 25 38 Z"
-  ></path>
-  <path class="at-oreja" d="M27 31 L20 10 L38 24 Z M77 31 L84 10 L66 24 Z"></path>
-  <path class="at-raya" d="M52 20 V34 M46 20 L47 30 L43 37 M58 20 L57 30 L61 37 M40 23 L41 31 M64 23 L63 31"></path>
-  <path class="at-raya" d="M25 45 L32 46 M26 55 Q31 57 35 55 M79 45 L72 46 M78 55 Q73 57 69 55"></path>
-  <path class="at-claro" d="M52 54 C58 54 65 59 64 65 C62 72 57 75 52 75 C47 75 42 72 40 65 C39 59 46 54 52 54 Z"></path>
-  <g class="atigrado-ojos">
-    <path class="at-contorno" d="M31 45 Q38 36 46 46 Q38 53 31 45 Z M73 45 Q66 36 58 46 Q66 53 73 45 Z"></path>
-    <ellipse class="at-pupila" cx="38.5" cy="44.700" rx="1.700" ry="3.600"></ellipse>
-    <ellipse class="at-pupila" cx="65.5" cy="44.700" rx="1.700" ry="3.600"></ellipse>
+  <g class="at-tumbada">
+    <path class="at-pelo" d="M18 150 C12 122 44 104 76 104 C108 104 125 124 121 150 Z"></path>
+    <path class="at-oscuro" d="M58 107 C78 100 102 107 111 124 C94 117 76 116 60 117 Z"></path>
+    <path class="at-raya" d="M74 123 Q82 135 77 147 M88 124 Q95 134 91 146 M101 147 C95 131 109 125 116 134"></path>
+    <path class="at-pelo" d="M46 138 H-6 Q-13 139 -13 144.5 Q-13 150 -6 150 H46 Z"></path>
+    <path class="at-dedos" d="M-8 145 v4 M-3 145 v4"></path>
   </g>
-  <path class="at-nariz" d="M47.500 56 H56.500 L52 61 Z"></path>
-  <path class="at-boca" d="M52 61 V64 M52 64 Q48 68 44 65 M52 64 Q56 68 60 65"></path>
-  <path class="at-bigotes" d="M41 62 L18 58 M41 65 L19 67 M63 62 L86 58 M63 65 L85 67"></path>
+  <g class="at-cabeza"
+    ><path class="at-pelo" d="M25 38 L15 7 Q16 1 22 4 L42 21 Q52 18 62 21 L82 4 Q88 1 89 7 L79 38 C82 58 68 76 52 76 C36 76 22 58 25 38 Z"
+    ></path>
+    <path class="at-oreja" d="M27 31 L20 10 L38 24 Z M77 31 L84 10 L66 24 Z"></path>
+    <path class="at-raya" d="M52 20 V34 M46 20 L47 30 L43 37 M58 20 L57 30 L61 37 M40 23 L41 31 M64 23 L63 31"></path>
+    <path class="at-raya" d="M25 45 L32 46 M26 55 Q31 57 35 55 M79 45 L72 46 M78 55 Q73 57 69 55"></path>
+    <path class="at-claro" d="M52 54 C58 54 65 59 64 65 C62 72 57 75 52 75 C47 75 42 72 40 65 C39 59 46 54 52 54 Z"></path>
+    <g class="atigrado-ojos">
+      <path class="at-contorno" d="M31 45 Q38 36 46 46 Q38 53 31 45 Z M73 45 Q66 36 58 46 Q66 53 73 45 Z"></path>
+      <ellipse class="at-pupila" cx="38.5" cy="44.700" rx="1.700" ry="3.600"></ellipse>
+      <ellipse class="at-pupila" cx="65.5" cy="44.700" rx="1.700" ry="3.600"></ellipse>
+    </g><path class="at-dormida" d="M32 46 Q38.5 51 45 46 M59 46 Q65.5 51 72 46"></path>
+    <path class="at-nariz" d="M47.500 56 H56.500 L52 61 Z"></path>
+    <path class="at-boca" d="M52 61 V64 M52 64 Q48 68 44 65 M52 64 Q56 68 60 65"></path>
+    <path class="at-bigotes" d="M41 62 L18 58 M41 65 L19 67 M63 62 L86 58 M63 65 L85 67"></path></g
+  >
 </svg>

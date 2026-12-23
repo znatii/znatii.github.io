@@ -336,12 +336,18 @@ p {
   &.mira-derecha svg {
     scale: -1 1;
   }
+  &.tumbado .gato-cabeza {
+    translate: -5px 37px;
+  }
   &:not(.anda) .gato-andando,
   &.anda .gato-sentado,
   &:not(.duerme) .gato-dormido,
   &.duerme .gato-ojos {
     display: none;
   }
+}
+.gato-gesto {
+  transform-origin: 50% 100%;
 }
 .gato-dormido {
   fill: none;
@@ -418,6 +424,22 @@ p {
   @media (width >= 75rem) {
     inset-inline-end: calc((100% - 70rem) / 2 + 11rem);
   }
+}
+.atigrado:not(.duerme) :is(.at-tumbada, .at-dormida),
+.atigrado.duerme :is(.at-sentada, .atigrado-ojos) {
+  display: none;
+}
+.atigrado.duerme .at-cabeza {
+  translate: -20px 68px;
+}
+.atigrado.duerme .atigrado-cola {
+  translate: 10px 0;
+}
+.at-dormida {
+  fill: none;
+  stroke: var(--at-oscuro);
+  stroke-width: 2.4;
+  stroke-linecap: round;
 }
 .at-pelo {
   fill: var(--at-pelo);
@@ -1490,11 +1512,42 @@ summary {
     transform-box: fill-box;
     transform-origin: center;
   }
-  .gato.anda .gato-pata {
-    animation: paso 0.32s ease-in-out infinite alternate;
+  .gato svg {
+    transition: scale 0.18s ease-in-out;
   }
-  .gato.anda .gato-pata:nth-of-type(odd) {
-    animation-direction: alternate-reverse;
+  .gato-cabeza,
+  .at-cabeza {
+    transition: translate 0.45s ease-in-out;
+  }
+
+  /* Paso de cuatro tiempos: cada pata apoya en su momento, con la zancada ajustada a la velocidad */
+  .gato.anda .gato-pata {
+    animation: paso 0.48s linear infinite;
+  }
+  .gato.anda .delantera {
+    animation-delay: -0.12s;
+  }
+  .gato.anda .trasera.lejana {
+    animation-delay: -0.24s;
+  }
+  .gato.anda .delantera.lejana {
+    animation-delay: -0.36s;
+  }
+  .gato.anda:not(.salta) :is(.gato-andando, .gato-cabeza) {
+    animation: vaiven 0.24s ease-in-out infinite alternate;
+  }
+  .gato.anda .gato-andando .gato-cola {
+    animation: cola 0.96s ease-in-out infinite;
+    transform-origin: 138px 58px;
+  }
+
+  /* En el aire: patas estiradas */
+  .gato.salta .gato-pata {
+    animation: none;
+    rotate: 52deg;
+  }
+  .gato.salta .trasera {
+    rotate: -52deg;
   }
   .gato.saluda .gato-sentado .gato-cola {
     animation: cola 0.9s ease-in-out 2;
@@ -1554,11 +1607,24 @@ summary {
 }
 
 @keyframes paso {
-  from {
-    rotate: 16deg;
+  0% {
+    rotate: 24deg;
   }
+  50% {
+    rotate: -24deg;
+  }
+  75% {
+    rotate: 0deg;
+    translate: 0 -4px;
+  }
+  100% {
+    rotate: 24deg;
+  }
+}
+
+@keyframes vaiven {
   to {
-    rotate: -16deg;
+    translate: 0 1.2px;
   }
 }
 
