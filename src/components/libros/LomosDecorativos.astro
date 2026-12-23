@@ -1,7 +1,7 @@
 ---
 // Libros de atrezo para llenar los huecos. Con semilla fija, el dibujo no cambia en cada build.
-type Props = { semilla: number; cantidad: number; gato?: boolean }
-const { semilla, cantidad, gato = false } = Astro.props
+type Props = { semilla: number; cantidad: number }
+const { semilla, cantidad } = Astro.props
 
 let estado = semilla
 const azar = () => {
@@ -18,38 +18,6 @@ const lomos = Array.from({ length: cantidad }, () => ({
 ---
 
 <div class="lomos">
-  {
-    gato && (
-      <svg class="gato" viewBox="0 0 176 107" width="176" height="107">
-        <path class="gato-cola" d="M150 98 C176 102 176 72 160 76" />
-        <path class="gato-negro" d="M58 106 C56 74 72 54 98 54 C134 54 160 74 158 106 Z" />
-        <path class="gato-blanco" d="M84 107 C100 88 126 90 142 107 Z" />
-        <path class="gato-blanco" d="M104 55 C108 68 104 80 95 91 L101 93 C111 81 115 68 111 56 Z" />
-        <path class="gato-blanco" d="M34 56 C26 74 30 92 36 107 H84 C88 90 82 70 72 56 Z" />
-        <path class="gato-negro" d="M74 62 C86 72 88 86 80 98 C72 92 70 76 74 62 Z" />
-        <path class="gato-blanco" d="M42 94 H16 Q7 95 7 101 Q7 107 16 107 H50 Z M82 95 H50 Q40 96 40 101.500 Q40 107 50 107 H84 Z" />
-        <path class="gato-pliegue" d="M13 102 v4 M18 102 v4 M47 102 v4 M52 102 v4 M50 95 Q41 96 40 101" />
-        <path
-          class="gato-negro"
-          d="M28 36 L27 6 Q29 3 33 6 L46 20 Q54 18 62 20 L76 8 Q80 6 81 10 L79 38 C80 56 68 66 53 66 C38 66 27 54 28 36 Z"
-        />
-        <path class="gato-oreja" d="M32 24 L31 12 L41 22 Z M75 26 L76 14 L67 23 Z" />
-        <path class="gato-blanco" d="M54 24 C56 34 58 40 63 44 C70 50 66 60 57 59 L53 57 L49 59 C40 60 37 50 44 44 C49 40 52 34 54 24 Z" />
-        <path class="gato-negro gato-barbilla" d="M47 58.500 Q53 55 59 58.500 Q58 65 53 65 Q48 65 47 58.500 Z" />
-        <g class="gato-ojos">
-          <ellipse class="gato-ojo" cx="41" cy="38" rx="5" ry="4" />
-          <ellipse class="gato-ojo" cx="66" cy="38" rx="5" ry="4" />
-          <path
-            class="gato-pupila"
-            d="M41 34.500 q2.400 3.500 0 7 q-2.400 -3.500 0 -7 Z M66 34.500 q2.400 3.500 0 7 q-2.400 -3.500 0 -7 Z"
-          />
-        </g>
-        <path class="gato-nariz" d="M49.500 46 H57 L53.300 50 Z" />
-        <path class="gato-pliegue" d="M53.300 50 V53 M53.300 53 Q50 56 47 54 M53.300 53 Q56.500 56 60 54" />
-        <path class="gato-bigotes" d="M41 50 L20 46 M41 53 L20 55 M66 50 L88 46 M66 53 L88 55" />
-      </svg>
-    )
-  }
   {
     lomos.map(({ ancho, alto, tono, inclinado }) => (
       <i class:list={['lomo', { inclinado }]} data-tono={tono} style={`inline-size:${ancho}px;block-size:${alto}%`} />

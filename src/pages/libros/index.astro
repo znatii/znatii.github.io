@@ -7,6 +7,7 @@ import Cuaderno from '~/components/libros/Cuaderno.astro'
 import Entrada from '~/components/libros/Entrada.astro'
 import Ficha from '~/components/libros/Ficha.astro'
 import GatoAtigrado from '~/components/libros/GatoAtigrado.astro'
+import GatoPaseante from '~/components/libros/GatoPaseante.astro'
 import LomosDecorativos from '~/components/libros/LomosDecorativos.astro'
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
@@ -139,9 +140,11 @@ const json = (valor: unknown) => JSON.stringify(valor).replace(/</g, '\\u003c')
                 </li>
               ))
             }
-            <li class="relleno" aria-hidden="true"><LomosDecorativos semilla={23} cantidad={40} gato /></li>
+            <li class="relleno" aria-hidden="true"><LomosDecorativos semilla={23} cantidad={40} /></li>
           </ul>
+          <GatoPaseante />
         </div>
+        <button type="button" class="enlace dormir" id="dormir-gato" hidden>Dejar dormir al gato</button>
         <p class="nota-vacia" id="estante-vacio" role="status" hidden={catalogo.length > 0}>
           {catalogo.length === 0 && 'Aún no hay libros en los estantes. Pronto llegará la primera caja.'}
         </p>

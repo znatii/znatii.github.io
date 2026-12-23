@@ -16,6 +16,7 @@ import {
   type LibroCatalogo,
   type Recomienda,
 } from './datos'
+import { recolocarGato } from './gato'
 
 const CLAVE_SESION = 'libreria:sesion'
 const NOMBRE_ESTADO: Record<Estado, string> = {
@@ -232,6 +233,7 @@ function filtrar() {
     hueco.hidden = !(enEstante && coincide)
     if (!hueco.hidden) visibles++
   }
+  recolocarGato()
   if (catalogo.length === 0) return
   const vacio = $('estante-vacio')
   vacio.hidden = visibles > 0
