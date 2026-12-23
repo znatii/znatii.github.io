@@ -184,6 +184,13 @@ p {
   font-size: 1.1875rem;
 }
 
+/* Sin sitio para todo en una fila: el cartel baja y deja la derecha al gato */
+@media (width < 75rem) {
+  .rotulo {
+    flex-basis: 100%;
+  }
+}
+
 /* Cartel de la puerta: colgado de un clavo, con dos caras */
 .puerta {
   display: grid;
@@ -351,6 +358,74 @@ p {
   stroke: #fff;
   stroke-width: 0.8;
   stroke-linecap: round;
+}
+
+.atigrado {
+  --at-pelo: #b08a58;
+  --at-oscuro: #3a2c20;
+  --at-claro: #ecd9b4;
+
+  /* Las patas apoyan en el canto superior de la balda; la cola cuelga 50px */
+  position: absolute;
+  inset-block-end: calc(100% + 0.625rem - 50px);
+  inset-inline-end: 1rem;
+  overflow: visible;
+
+  @media (width >= 75rem) {
+    inset-inline-end: calc((100% - 70rem) / 2 + 11rem);
+  }
+}
+.at-pelo {
+  fill: var(--at-pelo);
+  stroke: #7d5e39;
+  stroke-width: 1;
+}
+.at-oscuro {
+  fill: var(--at-oscuro);
+}
+.at-claro {
+  fill: var(--at-claro);
+}
+.at-oreja {
+  fill: #dcb694;
+}
+.at-nariz {
+  fill: #a85f4a;
+}
+.at-pupila {
+  fill: #15110c;
+}
+.at-contorno {
+  fill: #d8c453;
+  stroke: var(--at-oscuro);
+  stroke-width: 1.6;
+}
+.at-raya,
+.at-raya-cola,
+.at-pelo-linea,
+.at-dedos,
+.at-boca,
+.at-bigotes {
+  fill: none;
+  stroke: var(--at-oscuro);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.at-pelo-linea {
+  stroke: var(--at-pelo);
+  stroke-width: 10;
+}
+.at-raya-cola {
+  stroke-width: 3.5;
+}
+.at-dedos,
+.at-boca {
+  stroke-width: 1.2;
+}
+.at-bigotes {
+  stroke: #fffaf0;
+  stroke-width: 0.9;
 }
 
 /* ---------- Estantería ---------- */
@@ -1356,6 +1431,15 @@ summary {
   }
   .lomo-leido {
     animation: colocar 0.5s ease-out backwards;
+  }
+  .atigrado-cola {
+    animation: cola 1.4s ease-in-out 1s 3;
+    transform-origin: 98px 143px;
+  }
+  .tienda:hover .atigrado-ojos {
+    animation: parpadear 0.3s ease-in-out 0.4s 2;
+    transform-box: fill-box;
+    transform-origin: center;
   }
   .relleno:hover .gato-ojos {
     animation: parpadear 0.3s ease-in-out 0.2s 2;
