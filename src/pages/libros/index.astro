@@ -76,7 +76,7 @@ const json = (valor: unknown) => JSON.stringify(valor).replace(/</g, '\\u003c')
         <div class="cabecera-seccion">
           <h2 id="titulo-estante">En las estanterías</h2>
           {
-            catalogo.length > 5 && (
+            catalogo.length > 0 && (
               <label class="buscar">
                 <span class="oculto">Buscar por título, autor o género</span>
                 <input type="search" id="buscar" placeholder="Título, autor o género" autocomplete="off" enterkeyhint="search" />
@@ -154,10 +154,7 @@ const json = (valor: unknown) => JSON.stringify(valor).replace(/</g, '\\u003c')
     </main>
 
     <footer class="contenedor pie">
-      <p>
-        Los libros solo se pueden descargar después de entrar. Si lees en un ebook, descárgalos en el móvil o el ordenador y pásalos después
-        al lector.
-      </p>
+      <p>Los libros solo se pueden descargar después de entrar.</p>
     </footer>
 
     <Entrada activa={Boolean(sobre)} />

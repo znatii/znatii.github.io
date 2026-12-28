@@ -1,0 +1,58 @@
+---
+// Versión mínima para el navegador del Kobo: sin módulos, fuentes, imágenes ni CSS moderno
+import { getLibros } from '~/lib/epub'
+import { crearSobre } from '~/lib/cerradura'
+import descifrar from '~/scripts/ebook/descifrar.js?raw'
+import pagina from '~/scripts/ebook/pagina.js?raw'
+
+const titulos = Object.fromEntries(getLibros().map(({ file, title, author }) => [file, author ? `${title} - ${author}` : title]))
+const sobre = await crearSobre()
+const json = (valor: unknown) => JSON.stringify(valor).replace(/</g, '\\u003c')
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Libros para el ebook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <style is:inline>
+      body {
+        margin: 1em;
+        font: 20px/1.5 serif;
+      }
+      input,
+      button {
+        font-size: 1em;
+      }
+      li {
+        margin-bottom: 1em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Libros</h1>
+    <p id="aviso" role="status"></p>
+    <form id="entrada" method="post" style="display: none">
+      <p>
+        <label for="usuario">Usuario</label><br />
+        <input id="usuario" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required />
+      </p>
+      <p>
+        <label for="contrasena">Contraseña</label><br />
+        <input id="contrasena" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" required />
+      </p>
+      <p><input id="ver" type="checkbox" /> <label for="ver">Mostrar contraseña</label></p>
+      <p><button id="entrar" type="submit">Entrar</button></p>
+    </form>
+    <div id="libros" style="display: none">
+      <ul id="lista"></ul>
+      <p><a id="salir" href="#">Salir</a></p>
+    </div>
+    <noscript><p>Hace falta activar JavaScript.</p></noscript>
+    <script type="application/json" id="datos-sobre" is:inline set:html={json(sobre ?? null)} />
+    <script type="application/json" id="datos-titulos" is:inline set:html={json(titulos)} />
+    <script is:inline set:html={descifrar + pagina} />
+  </body>
+</html>

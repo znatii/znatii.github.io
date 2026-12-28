@@ -23,5 +23,5 @@ export default defineConfig({
     remarkPlugins,
     rehypePlugins,
   },
-  integrations: [expressiveCode(), react(), mdx(), sitemap({ filter: (page) => !page.includes('/libros/') }), robotsTxt()],
+  integrations: [expressiveCode(), react(), mdx(), sitemap({ filter: (page) => !/\/(libros|ebook)\//.test(page) }), robotsTxt()],
 })

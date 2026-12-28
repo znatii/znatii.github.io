@@ -4,6 +4,7 @@ import { cifrar, descifrar } from './cifrado'
 import {
   anadirApunte,
   borrar,
+  coincide,
   datosVacios,
   editarLibro,
   fijarObjetivo,
@@ -113,4 +114,11 @@ test('el sobre solo se abre con el usuario y la contraseña correctos', async ()
   assert.deepEqual(await descifrar(sobre, ' mel ', 'caballo grapa bateria ñu'), credenciales)
   assert.equal(await descifrar(sobre, 'Mel', 'otra'), undefined)
   assert.equal(await descifrar(sobre, 'Ana', 'caballo grapa bateria ñu'), undefined)
+})
+
+test('la búsqueda ignora tildes, mayúsculas y orden de las palabras', () => {
+  assert.ok(coincide(dune, ''))
+  assert.ok(coincide(dune, 'HERBERT dune'))
+  assert.ok(coincide(dune, 'ficcion'))
+  assert.ok(!coincide(dune, 'dune asimov'))
 })

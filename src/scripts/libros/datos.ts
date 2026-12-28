@@ -17,6 +17,20 @@ export type LibroCatalogo = {
   tono: number
 }
 
+const normalizar = (texto: string) =>
+  texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+
+/** Busca cada palabra en título, autor y géneros, en cualquier orden y sin distinguir tildes ni mayúsculas */
+export function coincide(libro: LibroCatalogo, busqueda: string): boolean {
+  const texto = normalizar([libro.title, libro.author, ...libro.genres].join(' '))
+  return normalizar(busqueda)
+    .split(/\s+/)
+    .every((palabra) => texto.includes(palabra))
+}
+
 export type Registro = {
   // Copia del catálogo: el rewind debe funcionar aunque el libro se retire
   titulo: string

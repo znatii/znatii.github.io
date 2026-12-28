@@ -5,6 +5,7 @@ import {
   anadirDeseo,
   anotar,
   borrar,
+  coincide,
   editarLibro,
   fijarObjetivo,
   racha,
@@ -218,26 +219,26 @@ function pintarEstante() {
 
 function filtrar() {
   const filtro = document.querySelector<HTMLInputElement>('input[name="filtro"]:checked')?.value ?? 'todos'
-  const normalizar = (texto: string) =>
-    texto
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-  const busqueda = normalizar((document.getElementById('buscar') as HTMLInputElement | null)?.value.trim() ?? '')
+  const busqueda = (document.getElementById('buscar') as HTMLInputElement | null)?.value.trim() ?? ''
   let visibles = 0
   for (const [slug, hueco] of huecos) {
     const libro = porSlug.get(slug)!
     const registro = almacen?.datos.libros[slug]
     const enEstante = filtro === 'todos' || (filtro === 'favorito' ? registro?.favorito : registro?.estado === filtro)
-    const coincide = normalizar([libro.title, libro.author, ...libro.genres].join(' ')).includes(busqueda)
-    hueco.hidden = !(enEstante && coincide)
+    hueco.hidden = !(enEstante && coincide(libro, busqueda))
     if (!hueco.hidden) visibles++
   }
   recolocarGato()
   if (catalogo.length === 0) return
   const vacio = $('estante-vacio')
   vacio.hidden = visibles > 0
-  vacio.textContent = visibles ? '' : busqueda ? 'No hay ningún libro que coincida.' : 'Esta estantería todavía está vacía.'
+  vacio.textContent = visibles
+    ? ''
+    : !busqueda
+      ? 'Esta estantería todavía está vacía.'
+      : filtro === 'todos'
+        ? 'No hay ningún libro que coincida.'
+        : 'No hay ningún libro que coincida en esta estantería. Prueba a buscar en «Todos».'
 }
 
 async function filtrarAnimado() {

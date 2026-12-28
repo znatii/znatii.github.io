@@ -8,7 +8,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "tsx --test src/scripts/libros/*.test.ts",
+    "test": "tsx --test src/scripts/libros/*.test.ts src/scripts/ebook/*.test.ts",
     "astro": "astro",
     "format": "prettier . --check --ignore-unknown",
     "format:write": "prettier . --write --ignore-unknown --cache",

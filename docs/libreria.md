@@ -15,7 +15,22 @@ La web es estática. Los EPUB y los datos de lectura viven en un repo privado y 
    - Si el repo tiene otro nombre, añade también la variable `LIBROS_REPO` (`usuario/repo`).
 4. Haz push o lanza *Deploy to GitHub Pages* a mano. Mel entra con el usuario `Mel`.
 
-Después de subir un libro nuevo al repo privado hay que volver a lanzar el despliegue para que aparezca en el estante.
+## Publicar libros nuevos
+
+Al subir o fusionar cambios en `libros/` en la rama `main` de `libros-datos`, su workflow `publicar.yml` lanza solo el despliegue de esta web. Las reseñas y el progreso no lo lanzan. Necesita un token propio:
+
+1. Crea otro token *fine-grained* con acceso solo a `znatii.github.io` y *Permissions > Actions*: *Read and write*.
+2. En `libros-datos`, *Settings > Secrets and variables > Actions*, guárdalo como `DESPLIEGUE_TOKEN`.
+
+No uses `LIBROS_TOKEN` para esto ni le des más permisos: ese token llega al navegador de Mel.
+
+## En el Kobo (`/ebook/`)
+
+Página mínima para el navegador del ebook: login y lista de EPUB. Usa el mismo usuario, contraseña y token que la librería.
+
+- El primer login puede tardar unos minutos: el lector tiene que descifrar el token sin ayuda del navegador. Después queda recordado.
+- La lista se lee del repo privado en cada visita, así que un libro nuevo aparece sin desplegar, aunque con el nombre del archivo en vez del título.
+- El código está en `src/scripts/ebook/`. Se publica sin compilar: solo ES5.
 
 ## Seguridad
 
