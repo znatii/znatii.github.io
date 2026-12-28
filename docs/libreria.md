@@ -40,6 +40,12 @@ Página mínima para el navegador del ebook: login y lista de EPUB. Usa el mismo
 - Para echar a alguien: revoca el token en GitHub, crea otro y cambia los dos secrets.
 - Títulos, sinopsis y portadas son públicos. Los EPUB, las reseñas y el progreso no.
 
+## Temas y ajustes
+
+El botón *Personalizar* guarda los ajustes en el navegador (`libreria:ajustes`), no en el repo de datos: cada dispositivo tiene los suyos.
+
+Para añadir un tema: un bloque `[data-tema='nombre']` con la paleta completa en `src/styles/libros.css` y una línea en `src/components/libros/Ajustes.astro`.
+
 ## Datos y rewind
 
 Todo está en `datos/mel.json`, dentro del repo privado:

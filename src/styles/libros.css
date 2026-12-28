@@ -1,26 +1,4 @@
 :root {
-  color-scheme: light dark;
-
-  /* De día: yeso claro, carpintería verde botella y roble */
-  --pared: #dfe5db;
-  --suelo: #eef1ea;
-  --mueble: #1f4539;
-  --mueble-fondo: #17352c;
-  --mueble-luz: #2f5e4e;
-  --roble: #a8794a;
-  --roble-canto: #7d5631;
-  --papel: #fdfcf7;
-  --tinta: #1a2420;
-  --tinta-suave: #4b5a53;
-  --linea: #b9c4bb;
-  --accion: #1f4539;
-  --sobre-accion: #fdfcf7;
-  --cinta: #b3352b;
-  --laton: #d9a93a;
-  --error: #a3271e;
-  --luz: rgb(255 226 150 / 0.55);
-  --sombra: 0 1px 2px rgb(16 32 26 / 0.15), 0 14px 30px -12px rgb(16 32 26 / 0.4);
-
   --titulos: 'Young Serif', Georgia, serif;
   --texto: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --mano: 'Kalam', 'Comic Sans MS', cursive;
@@ -28,27 +6,234 @@
   --rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   accent-color: var(--accion);
+}
 
-  /* De noche: la tienda cerrada al público, con las lámparas encendidas */
-  @media (prefers-color-scheme: dark) {
-    --pared: #14211c;
-    --suelo: #101a16;
-    --mueble: #234a3d;
-    --mueble-fondo: #0d1f19;
-    --mueble-luz: #356856;
-    --roble: #7d5936;
-    --roble-canto: #573b21;
-    --papel: #1c2a24;
-    --tinta: #ecefe6;
-    --tinta-suave: #afbdb4;
-    --linea: #3d5147;
-    --accion: #e3b850;
-    --sobre-accion: #1b1f14;
-    --cinta: #d9574b;
-    --error: #ff9d92;
-    --luz: rgb(255 205 110 / 0.34);
-    --sombra: 0 1px 2px rgb(0 0 0 / 0.5), 0 16px 34px -12px rgb(0 0 0 / 0.8);
-  }
+/* ---------- Temas ---------- */
+
+/* Cada tema define la paleta completa: así las muestras de los ajustes se pintan solas dentro de cualquier otro.
+   De día: yeso claro, carpintería verde botella y roble. De noche: la tienda cerrada, con las lámparas encendidas. */
+:root,
+[data-tema='auto'],
+[data-tema='claro'],
+[data-tema='oscuro'] {
+  color-scheme: light dark;
+
+  --pared: light-dark(#dfe5db, #14211c);
+  --suelo: light-dark(#eef1ea, #101a16);
+  --mueble: light-dark(#1f4539, #234a3d);
+  --mueble-fondo: light-dark(#17352c, #0d1f19);
+  --mueble-luz: light-dark(#2f5e4e, #356856);
+  --roble: light-dark(#a8794a, #7d5936);
+  --roble-canto: light-dark(#7d5631, #573b21);
+  --papel: light-dark(#fdfcf7, #1c2a24);
+  --tinta: light-dark(#1a2420, #ecefe6);
+  --tinta-suave: light-dark(#4b5a53, #afbdb4);
+  --linea: light-dark(#b9c4bb, #3d5147);
+  --accion: light-dark(#1f4539, #e3b850);
+  --sobre-accion: light-dark(#fdfcf7, #1b1f14);
+  --cinta: light-dark(#b3352b, #d9574b);
+  --laton: #d9a93a;
+  --error: light-dark(#a3271e, #ff9d92);
+  --luz: light-dark(rgb(255 226 150 / 0.55), rgb(255 205 110 / 0.34));
+  --sombra:
+    0 1px 2px light-dark(rgb(16 32 26 / 0.15), rgb(0 0 0 / 0.5)), 0 14px 30px -12px light-dark(rgb(16 32 26 / 0.4), rgb(0 0 0 / 0.8));
+
+  --tela-0: #8e2f2a;
+  --tela-1: #24507a;
+  --tela-2: #7a5a1c;
+  --tela-3: #3f6b3c;
+  --tela-4: #5b3d6e;
+  --tela-5: #34433d;
+}
+[data-tema='claro'] {
+  color-scheme: light;
+}
+[data-tema='oscuro'] {
+  color-scheme: dark;
+}
+
+/* Una tarde tranquila junto al mar */
+[data-tema='chill'] {
+  color-scheme: light;
+
+  --pared: #cfdfe3;
+  --suelo: #edf3f3;
+  --mueble: #4f7580;
+  --mueble-fondo: #2f4c55;
+  --mueble-luz: #6f96a0;
+  --roble: #b98f63;
+  --roble-canto: #80593a;
+  --papel: #fbfdfc;
+  --tinta: #1d2f35;
+  --tinta-suave: #47606a;
+  --linea: #b4c8cc;
+  --accion: #2f6270;
+  --sobre-accion: #fbfdfc;
+  --cinta: #b84f39;
+  --laton: #e0ab55;
+  --error: #a3271e;
+  --luz: rgb(255 235 190 / 0.6);
+  --sombra: 0 1px 2px rgb(20 45 55 / 0.15), 0 14px 30px -12px rgb(20 45 55 / 0.4);
+
+  --tela-0: #9a4f41;
+  --tela-1: #2f6270;
+  --tela-2: #7d6230;
+  --tela-3: #4c7058;
+  --tela-4: #66587f;
+  --tela-5: #47585e;
+}
+
+/* Madrugada, auriculares y neón rosa */
+[data-tema='lofi'] {
+  color-scheme: dark;
+
+  --pared: #2a2145;
+  --suelo: #1d1733;
+  --mueble: #4a3a78;
+  --mueble-fondo: #150f28;
+  --mueble-luz: #7a62b5;
+  --roble: #8a4f6d;
+  --roble-canto: #5f3350;
+  --papel: #2a2247;
+  --tinta: #f1eafc;
+  --tinta-suave: #bcaedb;
+  --linea: #514478;
+  --accion: #ff9ec4;
+  --sobre-accion: #2a1030;
+  --cinta: #ff7aa8;
+  --laton: #ffc07a;
+  --error: #ffa39a;
+  --luz: rgb(255 170 120 / 0.36);
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.5), 0 16px 34px -12px rgb(0 0 0 / 0.8);
+
+  --tela-0: #a03d68;
+  --tela-1: #3d55a3;
+  --tela-2: #8f5a2a;
+  --tela-3: #2f7470;
+  --tela-4: #7446a0;
+  --tela-5: #4a4272;
+}
+
+/* Café recién hecho y papel de estraza */
+[data-tema='cafe'] {
+  color-scheme: light;
+
+  --pared: #e6d3b8;
+  --suelo: #f6ecdc;
+  --mueble: #6b4430;
+  --mueble-fondo: #3d2519;
+  --mueble-luz: #8d6047;
+  --roble: #b27d48;
+  --roble-canto: #7a4f2a;
+  --papel: #fffaf0;
+  --tinta: #2e1d13;
+  --tinta-suave: #66503f;
+  --linea: #d3bd9f;
+  --accion: #7a3f22;
+  --sobre-accion: #fffaf0;
+  --cinta: #a8402c;
+  --laton: #d99a3a;
+  --error: #a3271e;
+  --luz: rgb(255 214 140 / 0.55);
+  --sombra: 0 1px 2px rgb(60 35 15 / 0.15), 0 14px 30px -12px rgb(60 35 15 / 0.4);
+
+  --tela-0: #8c3b2a;
+  --tela-1: #3d5a66;
+  --tela-2: #80591c;
+  --tela-3: #5a6636;
+  --tela-4: #6b4259;
+  --tela-5: #4f3d33;
+}
+
+/* Sala de lectura con caoba y latón */
+[data-tema='antigua'] {
+  color-scheme: dark;
+
+  --pared: #2b1a16;
+  --suelo: #1f1411;
+  --mueble: #5b2a20;
+  --mueble-fondo: #1c0e0a;
+  --mueble-luz: #8a4a35;
+  --roble: #7a4a28;
+  --roble-canto: #52301a;
+  --papel: #2e1f19;
+  --tinta: #f3e7d3;
+  --tinta-suave: #c7b196;
+  --linea: #5a4336;
+  --accion: #d9ac55;
+  --sobre-accion: #23150c;
+  --cinta: #c9584a;
+  --laton: #e0b252;
+  --error: #ffa08f;
+  --luz: rgb(255 190 95 / 0.36);
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.5), 0 16px 34px -12px rgb(0 0 0 / 0.8);
+
+  --tela-0: #7d2a26;
+  --tela-1: #2b4763;
+  --tela-2: #7d5a1f;
+  --tela-3: #35573a;
+  --tela-4: #553258;
+  --tela-5: #4d3a2e;
+}
+
+/* ---------- Ajustes ---------- */
+
+/* --mueble-elegido lo pone JavaScript con el color de la pintura */
+:root[data-mueble]:not([data-mueble='tema']) {
+  --mueble: var(--mueble-elegido);
+  --mueble-fondo: color-mix(in oklab, var(--mueble-elegido) 45%, black);
+  --mueble-luz: color-mix(in oklab, var(--mueble-elegido) 78%, white);
+}
+
+:root[data-madera='abedul'] {
+  --roble: #d8bd92;
+  --roble-canto: #86653e;
+}
+:root[data-madera='roble'] {
+  --roble: #a8794a;
+  --roble-canto: #7d5631;
+}
+:root[data-madera='cerezo'] {
+  --roble: #9a4e33;
+  --roble-canto: #6e3322;
+}
+:root[data-madera='nogal'] {
+  --roble: #6b4a32;
+  --roble-canto: #4a3020;
+}
+:root[data-madera='ebano'] {
+  --roble: #3b302b;
+  --roble-canto: #241c19;
+}
+
+:root[data-letra='novela'] {
+  --texto: Georgia, 'Times New Roman', serif;
+}
+:root[data-letra='moderna'] {
+  --titulos: var(--texto);
+}
+:root[data-letra='mano'] {
+  --titulos: var(--mano);
+}
+
+:root[data-texto='grande'] {
+  font-size: 112.5%;
+}
+:root[data-texto='enorme'] {
+  font-size: 125%;
+}
+
+[data-libros='pequenos'] .mueble {
+  --libro: clamp(5.25rem, 3.75rem + 6vw, 7rem);
+}
+[data-libros='grandes'] .mueble {
+  --libro: clamp(9rem, 5rem + 14vw, 13.5rem);
+}
+
+[data-lamparas='no'] .lamparas,
+[data-atrezo='no'] .lomos,
+[data-gatos='no'] :is(.gato, .atigrado, .dormir) {
+  display: none;
 }
 
 * {
@@ -107,22 +292,22 @@ p {
 /* ---------- Colores de encuadernación ---------- */
 
 [data-tono='0'] {
-  --tela: #8e2f2a;
+  --tela: var(--tela-0);
 }
 [data-tono='1'] {
-  --tela: #24507a;
+  --tela: var(--tela-1);
 }
 [data-tono='2'] {
-  --tela: #7a5a1c;
+  --tela: var(--tela-2);
 }
 [data-tono='3'] {
-  --tela: #3f6b3c;
+  --tela: var(--tela-3);
 }
 [data-tono='4'] {
-  --tela: #5b3d6e;
+  --tela: var(--tela-4);
 }
 [data-tono='5'] {
-  --tela: #34433d;
+  --tela: var(--tela-5);
 }
 
 /* ---------- La tienda ---------- */
@@ -164,6 +349,42 @@ p {
   }
 }
 
+/* Lluvia, nieve o motas delante de la fachada: un dibujo repetido que se desplaza justo una repetición */
+.ambiente {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -240px 0;
+    background: var(--gota);
+    mask: var(--dibujo) 0 0 / 240px 240px;
+  }
+}
+:root:is([data-ambiente='lluvia'], [data-ambiente='tema'][data-tema='lofi']) .ambiente {
+  --gota: color-mix(in oklab, var(--tinta-suave) 55%, transparent);
+  --dibujo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M12 20v26M47 130v20M71 62v30M98 190v24M124 12v18M139 104v28M168 168v22M187 40v26M214 118v20M229 200v28M30 206v18M154 60v16'/%3E%3C/svg%3E");
+  --caida: 0.9s;
+  display: block;
+}
+:root[data-ambiente='nieve'] .ambiente {
+  --gota: light-dark(#fff, rgb(255 255 255 / 0.75));
+  --dibujo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Ccircle cx='20' cy='30' r='2.5'/%3E%3Ccircle cx='78' cy='92' r='3.5'/%3E%3Ccircle cx='132' cy='24' r='2'/%3E%3Ccircle cx='196' cy='70' r='3'/%3E%3Ccircle cx='48' cy='168' r='2'/%3E%3Ccircle cx='112' cy='204' r='3'/%3E%3Ccircle cx='170' cy='150' r='2.500'/%3E%3Ccircle cx='224' cy='216' r='2'/%3E%3C/svg%3E");
+  --caida: 11s;
+  display: block;
+}
+:root:is([data-ambiente='motas'], [data-ambiente='tema'][data-tema='antigua']) .ambiente {
+  --gota: color-mix(in oklab, var(--laton) 65%, transparent);
+  --dibujo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Ccircle cx='34' cy='58' r='1.5'/%3E%3Ccircle cx='96' cy='22' r='1'/%3E%3Ccircle cx='150' cy='120' r='2'/%3E%3Ccircle cx='210' cy='46' r='1.2'/%3E%3Ccircle cx='66' cy='180' r='1.200'/%3E%3Ccircle cx='186' cy='212' r='1.500'/%3E%3C/svg%3E");
+  --caida: 26s;
+  --sentido: reverse;
+  display: block;
+}
+
 .tienda-frente {
   position: relative;
   display: flex;
@@ -182,6 +403,9 @@ p {
 .rotulo p {
   margin: 0.75rem 0 0;
   font-size: 1.1875rem;
+}
+.rotulo .boton {
+  margin-block-start: 1.25rem;
 }
 
 /* Sin sitio para todo en una fila: el cartel baja y deja la derecha al gato */
@@ -1003,6 +1227,131 @@ progress {
   }
 }
 
+/* A un lado y sin velo, para ver la tienda mientras se cambia */
+.ajustes {
+  inline-size: 27rem;
+  max-inline-size: 100%;
+  block-size: 100dvb;
+  max-block-size: 100dvb;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+
+  @media (width < 40rem) {
+    inline-size: 100%;
+    block-size: 60dvb;
+    margin: auto 0 0;
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+  & h1 {
+    font-size: 1.625rem;
+  }
+  & .ayuda {
+    margin-block: 0.375rem 1.5rem;
+  }
+  & fieldset {
+    margin: 0 0 1.75rem;
+    padding: 0;
+    border: 0;
+  }
+  & legend {
+    margin-block-end: 0.5rem;
+    padding: 0;
+    font-weight: 600;
+  }
+}
+
+.temas {
+  display: grid;
+  gap: 0.25rem;
+
+  & label {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.875rem;
+    align-items: center;
+    padding: 0.375rem;
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--suelo);
+    }
+    &:has(:checked) {
+      border-color: var(--accion);
+    }
+    &:has(:focus-visible) {
+      outline: 3px solid var(--accion);
+      outline-offset: 2px;
+    }
+  }
+  & input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & small {
+    display: block;
+    color: var(--tinta-suave);
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+}
+
+/* Un trocito de estantería con los colores del tema */
+.muestra {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  block-size: 3.5rem;
+  padding-inline: 0.5rem;
+  background: radial-gradient(ellipse at 50% 0, var(--luz), transparent 70%), var(--pared);
+  border: 0.25rem solid var(--mueble);
+  border-block-end: 0.5rem solid var(--roble);
+  border-radius: 0.25rem;
+
+  & i {
+    flex: 1;
+    block-size: 72%;
+    background: var(--tela);
+    border-radius: 1px 1px 0 0;
+
+    &:nth-child(3n + 2) {
+      block-size: 90%;
+    }
+    &:nth-child(3n) {
+      block-size: 60%;
+    }
+  }
+}
+
+.pinturas {
+  align-items: center;
+
+  & .pastilla {
+    inline-size: 2.375rem;
+    block-size: 2.375rem;
+    border-radius: 50%;
+  }
+  & input:checked + .pastilla {
+    box-shadow:
+      0 0 0 3px var(--papel),
+      0 0 0 6px var(--accion);
+  }
+  & input[type='color'] {
+    position: static;
+    opacity: 1;
+    inline-size: 3.5rem;
+    padding: 0.25rem;
+  }
+}
+
 .con-boton {
   display: flex;
   gap: 0.5rem;
@@ -1432,6 +1781,9 @@ summary {
 /* ---------- Movimiento ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
+  .ambiente::before {
+    animation: caer var(--caida) linear infinite var(--sentido, normal);
+  }
   .lampara::after {
     animation: encender 1.1s ease-out backwards;
   }
@@ -1575,6 +1927,12 @@ summary {
   }
 }
 
+@keyframes caer {
+  to {
+    translate: 0 240px;
+  }
+}
+
 @keyframes mecer {
   0% {
     rotate: 7deg;
@@ -1654,6 +2012,15 @@ summary {
   .etiqueta {
     color: CanvasText;
   }
+  .ambiente {
+    display: none !important;
+  }
+  .temas :checked + .muestra {
+    outline: 3px solid Highlight;
+  }
+  .pinturas .pastilla {
+    forced-color-adjust: none;
+  }
   .estrellas {
     --laton: Highlight;
     --linea: GrayText;
@@ -1662,10 +2029,11 @@ summary {
 }
 
 @media (monochrome) {
+  .ambiente,
   .lamparas,
   .balda-alta,
   .relleno {
-    display: none;
+    display: none !important;
   }
   .mueble,
   .estante {

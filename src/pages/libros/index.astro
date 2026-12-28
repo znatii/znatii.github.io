@@ -3,6 +3,7 @@ import '~/styles/libros.css'
 import { getLibros } from '~/lib/epub'
 import { crearSobre } from '~/lib/cerradura'
 import type { LibroCatalogo } from '~/scripts/libros/datos'
+import Ajustes from '~/components/libros/Ajustes.astro'
 import Cuaderno from '~/components/libros/Cuaderno.astro'
 import Entrada from '~/components/libros/Entrada.astro'
 import Ficha from '~/components/libros/Ficha.astro'
@@ -32,16 +33,28 @@ const json = (valor: unknown) => JSON.stringify(valor).replace(/</g, '\\u003c')
       href="https://fonts.googleapis.com/css2?family=Kalam&family=Schibsted+Grotesk:wght@400;600;700&family=Young+Serif&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      // Antes de pintar, para que no se vea un instante el tema de siempre. Lo demás está en ~/scripts/libros/ajustes
+      try {
+        const ajustes = JSON.parse(localStorage.getItem('libreria:ajustes'))
+        if (ajustes) {
+          Object.assign(document.documentElement.dataset, ajustes)
+          document.documentElement.style.setProperty('--mueble-elegido', ajustes.mueble === 'propio' ? ajustes.color : ajustes.mueble)
+        }
+      } catch {}
+    </script>
   </head>
   <body data-base={base}>
     <header class="tienda">
       <div class="lamparas" aria-hidden="true">
         <span class="lampara"></span><span class="lampara"></span><span class="lampara"></span>
       </div>
+      <div class="ambiente" aria-hidden="true"></div>
       <div class="contenedor tienda-frente">
         <div class="rotulo">
           <h1>La librería de Mel</h1>
           <p>Pasa sin prisa. Coge un libro del estante y ábrelo.</p>
+          <button type="button" class="boton boton-suave" id="abrir-ajustes" aria-haspopup="dialog">Personalizar</button>
         </div>
         <div class="puerta">
           <button type="button" class="cartel" id="abrir-entrada">
@@ -159,6 +172,7 @@ const json = (valor: unknown) => JSON.stringify(valor).replace(/</g, '\\u003c')
 
     <Entrada activa={Boolean(sobre)} />
     <Ficha />
+    <Ajustes />
 
     <noscript><p class="contenedor nota-vacia">Para abrir los libros hace falta activar JavaScript.</p></noscript>
     <script type="application/json" id="datos-catalogo" is:inline set:html={json(catalogo)} />

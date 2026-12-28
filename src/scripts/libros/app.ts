@@ -1,3 +1,4 @@
+import './ajustes'
 import { Almacen, type EstadoGuardado } from './almacen'
 import { descifrar, type Credenciales, type Sobre } from './cifrado'
 import {
@@ -647,7 +648,7 @@ function pintarTodo() {
 
 // ---------- Diálogos y arranque ----------
 
-for (const dialogo of [ficha, dialogoEntrada]) {
+for (const dialogo of [ficha, dialogoEntrada, $<HTMLDialogElement>('ajustes')]) {
   dialogo.querySelectorAll('[data-cerrar]').forEach((boton) => boton.addEventListener('click', () => dialogo.close()))
 
   // Safari no admite closedby: se cierra a mano al pulsar y soltar fuera

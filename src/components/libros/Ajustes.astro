@@ -1,0 +1,155 @@
+---
+// Los valores se guardan tal cual como atributos data-* de <html>: los estilos están en libros.css, en «Temas» y «Ajustes»
+const temas = [
+  ['auto', 'Automático', 'Claro u oscuro, como tu dispositivo'],
+  ['claro', 'Claro', 'Verde botella y luz de mañana'],
+  ['oscuro', 'Oscuro', 'La tienda ya cerrada'],
+  ['chill', 'Chill', 'Azules suaves y madera clara'],
+  ['lofi', 'Lofi', 'Noche violeta con lluvia'],
+  ['cafe', 'Cafetería', 'Tonos de café y papel'],
+  ['antigua', 'Biblioteca antigua', 'Caoba, latón y motas de polvo'],
+]
+const pinturas = [
+  ['#1f4539', 'Verde botella'],
+  ['#24476b', 'Azul marino'],
+  ['#6b2632', 'Granate'],
+  ['#573c72', 'Ciruela'],
+  ['#a65f6f', 'Rosa viejo'],
+  ['#8a6a2c', 'Mostaza'],
+  ['#2b2d31', 'Negro'],
+]
+const opciones = [
+  {
+    nombre: 'madera',
+    titulo: 'Madera de las baldas',
+    valores: [
+      ['tema', 'La del tema'],
+      ['abedul', 'Abedul'],
+      ['roble', 'Roble'],
+      ['cerezo', 'Cerezo'],
+      ['nogal', 'Nogal'],
+      ['ebano', 'Ébano'],
+    ],
+  },
+  {
+    nombre: 'ambiente',
+    titulo: 'Ambiente',
+    valores: [
+      ['tema', 'El del tema'],
+      ['nada', 'Ninguno'],
+      ['lluvia', 'Lluvia'],
+      ['nieve', 'Nieve'],
+      ['motas', 'Motas de luz'],
+    ],
+  },
+  {
+    nombre: 'libros',
+    titulo: 'Tamaño de los libros',
+    valores: [
+      ['pequenos', 'Pequeños'],
+      ['medianos', 'Medianos'],
+      ['grandes', 'Grandes'],
+    ],
+  },
+  {
+    nombre: 'letra',
+    titulo: 'Letra',
+    valores: [
+      ['casa', 'De la casa'],
+      ['novela', 'Novela'],
+      ['moderna', 'Moderna'],
+      ['mano', 'A mano'],
+    ],
+  },
+  {
+    nombre: 'texto',
+    titulo: 'Tamaño del texto',
+    valores: [
+      ['normal', 'Normal'],
+      ['grande', 'Grande'],
+      ['enorme', 'Muy grande'],
+    ],
+  },
+]
+const decoracion = [
+  ['lamparas', 'Lámparas'],
+  ['atrezo', 'Libros decorativos'],
+  ['gatos', 'Drako y Alyx'],
+]
+---
+
+<dialog class="hoja ajustes" id="ajustes" aria-labelledby="titulo-ajustes" closedby="any">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"
+      ><path d="M6 6l12 12M18 6L6 18"></path></svg
+    >
+  </button>
+  <h1 id="titulo-ajustes">Personalizar</h1>
+  <p class="ayuda">Los cambios se ven al momento y se guardan en este navegador.</p>
+
+  <form id="formulario-ajustes">
+    <fieldset class="temas">
+      <legend>Tema</legend>
+      {
+        temas.map(([valor, nombre, detalle]) => (
+          <label>
+            <input type="radio" name="tema" value={valor} />
+            <span class="muestra" data-tema={valor} aria-hidden="true">
+              {[0, 1, 2, 3, 4, 5].map((tono) => (
+                <i data-tono={tono} />
+              ))}
+            </span>
+            <span>
+              <b>{nombre}</b>
+              <small>{detalle}</small>
+            </span>
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <fieldset class="filtros pinturas">
+      <legend>Pintura del mueble</legend>
+      <label><input type="radio" name="mueble" value="tema" /><span>La del tema</span></label>
+      {
+        pinturas.map(([color, nombre]) => (
+          <label title={nombre}>
+            <input type="radio" name="mueble" value={color} aria-label={nombre} />
+            <span class="pastilla" style={`background:${color}`} />
+          </label>
+        ))
+      }
+      <label><input type="radio" name="mueble" value="propio" /><span>Otra</span></label>
+      <input type="color" name="color" value="#4a7c8c" aria-label="Elegir otra pintura para el mueble" />
+    </fieldset>
+
+    {
+      opciones.map(({ nombre, titulo, valores }) => (
+        <fieldset class="filtros">
+          <legend>{titulo}</legend>
+          {valores.map(([valor, texto]) => (
+            <label>
+              <input type="radio" name={nombre} value={valor} />
+              <span>{texto}</span>
+            </label>
+          ))}
+        </fieldset>
+      ))
+    }
+
+    <fieldset class="decoracion">
+      <legend>Decoración</legend>
+      {
+        decoracion.map(([nombre, texto]) => (
+          <label class="casilla">
+            <input type="checkbox" name={nombre} value="si" /> {texto}
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <div class="acciones">
+      <button type="button" class="boton boton-suave" id="restablecer-ajustes">Dejar como estaba al principio</button>
+    </div>
+  </form>
+</dialog>

@@ -259,9 +259,9 @@ function reiniciar() {
 let librosVisibles = ''
 
 /** Al filtrar cambian los huecos: el gato no debe quedarse flotando ni tapado */
-export function recolocarGato() {
+export function recolocarGato(forzar = false) {
   const visibles = [...estante.querySelectorAll<HTMLElement>('.hueco:not([hidden])')].map((h) => h.dataset.slug).join()
-  if (visibles === librosVisibles) return
+  if (visibles === librosVisibles && !forzar) return
   librosVisibles = visibles
   reiniciar()
 }
